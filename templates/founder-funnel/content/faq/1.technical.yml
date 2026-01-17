@@ -1,0 +1,13 @@
+type: objection
+label: Technical
+icon: i-lucide-code
+color: warning
+items:
+  - label: What's the stack?
+    content: Nuxt 4, Tailwind 4, TypeScript.
+
+  - label: Where do leads go?
+    content: Leads are sent via webhook to your `NUXT_WEBHOOK_URL` (Telegram/Discord/Slack etc).
+
+  - label: How hard is it to customize?
+    content: It's standard Vue/Nuxt. If you know the stack, you're good to go.
