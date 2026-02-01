@@ -1,0 +1,61 @@
+import type { ReferencesCollectionItem } from "@nuxt/content";
+
+export const useCitations = () => {
+  const route = useRoute();
+  const { collections } = useContentConfig();
+
+  // Stable key per route - state persists per route
+  const key = computed(() => `citations-${route.path}`);
+  const citations = useState<string[]>(key.value, () => []);
+
+  // Fetch references ONCE and cache globally with key 'references'
+  const { data: allCategoryRefs } = useAsyncData('references', () =>
+    queryCollection(collections.references).all(),
+  );
+
+  // ✅ Flatten references for easy lookup
+  const allRefs = computed(() => {
+    if (!allCategoryRefs.value) return [];
+    return allCategoryRefs.value.flatMap((cat) =>
+      cat.sources.map((source: ReferencesCollectionItem['sources'][number]) => ({
+        id: source.id,
+        url: source.url,
+        pdf: source.pdf,
+        title: source.title,
+        author: source.author,
+        category: cat.category,
+        credibilityScore: source.credibilityScore,
+        date: source.date,
+        description: source.description,
+      })),
+    );
+  });
+
+  const addCitation = (id: string) => {
+    if (!citations.value.includes(id)) {
+      citations.value.push(id);
+    }
+  };
+
+  const getCitationIndex = (id: string) => {
+    return computed(() => citations.value.indexOf(id) + 1);
+  };
+
+  const getReference = (id: string) => {
+    return computed(() => allRefs.value.find((r) => r.id === id));
+  };
+
+  const reset = () => {
+    citations.value = [];
+  };
+
+  return {
+    citations,
+    allRefs,
+    allCategoryRefs,
+    addCitation,
+    getCitationIndex,
+    getReference,
+    reset,
+  };
+};

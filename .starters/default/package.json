@@ -1,0 +1,17 @@
+{
+  "name": "foundry-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "nuxt prepare",
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "@incubrain/foundry": "latest",
+    "nuxt-studio": "^1.2.0",
+    "better-sqlite3": "^12.5.0",
+    "nuxt": "^4.3.0"
+  }
+}

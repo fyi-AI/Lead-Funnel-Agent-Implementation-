@@ -1,0 +1,14 @@
+{
+  "name": "@ff/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "nuxt prepare",
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "@incubrain/foundry": "workspace:*"
+  }
+}
